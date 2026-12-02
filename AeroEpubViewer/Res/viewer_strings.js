@@ -28,7 +28,16 @@ var stringTable = [
     ["左右の余白で前後　ほかは戻る　ダブルクリックで本文", "左右空白換頁　其餘回到畫冊　連點前往正文", "左右空白换页　其余回到画册　双击前往正文", "Side margins turn pages  elsewhere back  double-click to jump"],
     ["開いています…", "開啟中…", "打开中…", "Opening…"],
     ["言語", "語言", "语言", "Language"],
-    ["枚", "張", "张", ""]
+    ["枚", "張", "张", ""],
+    ["查字典", "查字典", "查字典", "Look up"],
+    ["字典", "字典", "字典", "Dictionary"],
+    ["查詢中…", "查詢中…", "查询中…", "Looking up…"],
+    ["字典準備中…", "字典準備中…", "字典准备中…", "Preparing dictionary…"],
+    ["查無結果", "查無結果", "查无结果", "No result"],
+    ["字典目錄不存在", "字典目錄不存在", "字典目录不存在", "Dictionary folder not found"],
+    ["字典目錄中沒有 zip 檔", "字典目錄中沒有 zip 檔", "字典目录中没有 zip 档", "No dictionary zip found"],
+    ["字典發生錯誤", "字典發生錯誤", "字典发生错误", "Dictionary error"],
+    ["字典尚未載入", "字典尚未載入", "字典尚未载入", "Dictionary not ready"]
 ];
 
 var stringLoadList = [
@@ -59,7 +68,16 @@ var stringNameList = {
     GoPage: 20,
     LightboxHint: 21,
     Opening: 22,
-    AlbumCount: 24
+    AlbumCount: 24,
+    Lookup: 25,
+    Dictionary: 26,
+    DictLoading: 27,
+    DictPreparing: 28,
+    DictNoResult: 29,
+    DictNoDir: 30,
+    DictEmpty: 31,
+    DictError: 32,
+    DictNotReady: 33
 };
 
 function LangIndex(code) {

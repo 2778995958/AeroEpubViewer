@@ -14,6 +14,7 @@ An Epub Viewer on Windows. Using C#, CEFSharp.
 + Have a quick view of all images.
 + Search
 + Kindle KFX (`.kfx` / `.kfx-zip` / `.kfxzip`); requires a separately provided `kfx2epub` placed in the `Kfx2Epub` folder (framework-dependent, needs .NET Desktop Runtime 8 or later). This tool is not bundled. Set `Kfx2EpubPath` in `UserSettings\general.txt` to use another location.
++ Yomitan dictionary lookup. Select text to look up, or right-click and choose **Look up**. Dictionaries are Yomitan/Yomichan term dictionaries (`*.zip` containing `index.json` and `term_bank_*.json`) placed in the `dict` folder next to the executable. Set `DictPath` in `UserSettings\general.txt` for another folder, and `DictSelection, false` to disable automatic lookup on selection.
 ## 功能
 + 支持```page-progress-direction```值```rtl``` (直排)
 + 支持EPUB2/EPUB3目录(点左上角打开目录)
@@ -27,6 +28,7 @@ An Epub Viewer on Windows. Using C#, CEFSharp.
 + 速览插图
 + 搜索
 + 支援 Kindle KFX（`.kfx` / `.kfx-zip` / `.kfxzip`）；需自行取得 `kfx2epub` 並放到 `Kfx2Epub` 資料夾（framework-dependent 版，需要 .NET Desktop Runtime 8 以上）。本程式不內附此工具。若放在其他位置，請在 `UserSettings\general.txt` 設定 `Kfx2EpubPath`。
++ 支援 Yomitan 字典查詢：選取文字即查，或在右鍵選單選「查字典」。字典為 Yomitan／Yomichan 詞條字典（`*.zip`，內含 `index.json` 與 `term_bank_*.json`），放在程式目錄下的 `dict` 資料夾。也可在 `UserSettings\general.txt` 以 `DictPath` 指定其他資料夾；`DictSelection, false` 可關閉選字自動查詢。
 
 ## 细节
 ### 搜索
@@ -36,6 +38,12 @@ An Epub Viewer on Windows. Using C#, CEFSharp.
 剪贴板中将存在两种格式：HTML和文本。
 对于带注音（即ruby、rt标签）的内容，需要纯文本的时候（例如粘贴至记事本）将不带注音，需要富文本时（例如粘贴至Word文档）含有注音。
 只复制注音时将在纯文本中保留。
+### 字典
+將 Yomitan／Yomichan 格式的詞條字典 zip 放到程式目錄的 `dict\`，啟動後會在背景建立索引（首次約十餘秒），之後快取於 `Cache\dict\`。
+- 選取文字後自動查詢；可在 `UserSettings\general.txt` 設 `DictSelection, false` 關閉。
+- 也可在選取文字後按右鍵選「查字典」。
+- 字典面板內可用滑鼠滾輪捲動釋義；按 `Esc` 或右上角 `×` 關閉。
+- 面板會自動避開畫面邊緣，下方空間不足時改顯示在選取位置上方。
 ## 开发计划
 
 见[to-do.md](https://github.com/Aeroblast/AeroEpubViewer/blob/master/to-do.md)

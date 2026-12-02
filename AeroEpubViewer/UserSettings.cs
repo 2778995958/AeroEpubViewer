@@ -29,6 +29,10 @@ namespace AeroEpubViewer
         //kfx converter
         public static string kfx2EpubPath = "";
 
+        //dictionary
+        public static string dictPath = "";
+        public static bool dictSelection = true;
+
         //font
         public static int bookFontSize = 26;
         public static Dictionary<string, string[]> fontFamilySettings = new Dictionary<string, string[]>();
@@ -48,7 +52,8 @@ namespace AeroEpubViewer
                 $"\"viewerTheme\":\"{theme}\"," +
                 $"\"warmColor\":\"{warmColor}\"," +
                 $"\"uiLanguage\":\"{uiLanguage}\"," +
-                $"\"paged\":{paged.ToString().ToLowerInvariant()}"
+                $"\"paged\":{paged.ToString().ToLowerInvariant()}," +
+                $"\"dictSelection\":{dictSelection.ToString().ToLowerInvariant()}"
                 + "}";
         }
         public static void ReadSettings()
@@ -59,6 +64,8 @@ namespace AeroEpubViewer
             bool hasKfxCacheMaxMB = false;
             bool hasKfxCacheDays = false;
             bool hasKfx2EpubPath = false;
+            bool hasDictPath = false;
+            bool hasDictSelection = false;
 
             if (hasFontSetting)
             {
@@ -120,6 +127,14 @@ namespace AeroEpubViewer
                                     kfx2EpubPath = para[1];
                                     hasKfx2EpubPath = true;
                                     break;
+                                case "DictPath":
+                                    dictPath = para[1];
+                                    hasDictPath = true;
+                                    break;
+                                case "DictSelection":
+                                    if (!bool.TryParse(para[1], out dictSelection)) dictSelection = true;
+                                    hasDictSelection = true;
+                                    break;
                             }
                     }
             }
@@ -141,6 +156,8 @@ namespace AeroEpubViewer
                 WriteSettings();
             else if (!hasKfxCacheEnabled || !hasKfxCacheMaxMB || !hasKfxCacheDays || !hasKfx2EpubPath)
                 AppendMissingKfxSettings(hasKfxCacheEnabled, hasKfxCacheMaxMB, hasKfxCacheDays, hasKfx2EpubPath);
+            if (!hasDictPath || !hasDictSelection)
+                AppendMissingDictSettings(hasDictPath, hasDictSelection);
         }
         static void AppendMissingKfxSettings(bool hasEnabled, bool hasMaxMB, bool hasDays, bool hasPath)
         {
@@ -152,6 +169,18 @@ namespace AeroEpubViewer
                     if (!hasMaxMB) writer.WriteLine($"KfxCacheMaxMB, {kfxCacheMaxMB}");
                     if (!hasDays) writer.WriteLine($"KfxCacheDays, {kfxCacheDays}");
                     if (!hasPath) writer.WriteLine($"Kfx2EpubPath, {kfx2EpubPath}");
+                }
+            }
+            catch (Exception) { }
+        }
+        static void AppendMissingDictSettings(bool hasPath, bool hasSelection)
+        {
+            try
+            {
+                using (var writer = new StreamWriter(generalSetting, true))
+                {
+                    if (!hasPath) writer.WriteLine($"DictPath, {dictPath}");
+                    if (!hasSelection) writer.WriteLine($"DictSelection, {dictSelection}");
                 }
             }
             catch (Exception) { }
@@ -171,6 +200,8 @@ namespace AeroEpubViewer
                 writer.WriteLine($"KfxCacheMaxMB, {kfxCacheMaxMB}");
                 writer.WriteLine($"KfxCacheDays, {kfxCacheDays}");
                 writer.WriteLine($"Kfx2EpubPath, {kfx2EpubPath}");
+                writer.WriteLine($"DictPath, {dictPath}");
+                writer.WriteLine($"DictSelection, {dictSelection}");
             }
 
             // Write font settings

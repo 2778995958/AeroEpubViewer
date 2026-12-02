@@ -50,7 +50,7 @@ New-Item -ItemType Directory -Path $stageDir | Out-Null
 $robocopyArgs = @(
     $binDir, $stageDir, "/E", "/NFL", "/NDL", "/NJH", "/NJS", "/NP",
     "/XF", "*.pdb", "*.xml", "debug.log", "*.log",
-    "/XD", "UserSettings", "Cache", "Kfx2Epub"
+    "/XD", "UserSettings", "Cache", "Kfx2Epub", "dict"
 )
 & robocopy @robocopyArgs | Out-Null
 if ($LASTEXITCODE -ge 8) {

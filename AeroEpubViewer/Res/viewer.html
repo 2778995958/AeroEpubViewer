@@ -2,6 +2,7 @@
 <head>
     <title>Viewer</title>
     <link href="viewer_main.css" rel="stylesheet" type="text/css" />
+    <link href="viewer_dict.css" rel="stylesheet" type="text/css" />
     <style id="directionStyle"></style>
 </head>
 <body>
@@ -56,6 +57,13 @@
     <div id="pageMask"></div>
     <div id="openMask">開いています…</div>
     <div id="context_menu"></div>
+    <div id="dictPanel">
+        <div id="dictPanelBar">
+            <span id="dictPanelTitle"></span>
+            <span id="dictPanelClose" title="Close">×</span>
+        </div>
+        <div id="dictPanelBody"></div>
+    </div>
     <div id="imageZoom"><img id="imageZoomImg" alt="" /><img id="imageZoomImgR" alt="" /></div>
 
     <script src="viewer_settings.js"></script>
@@ -69,6 +77,7 @@
     <script src="viewer_scrollbar.js"></script>
     <script src="viewer_sp_frame.js"></script>
     <script src="viewer_strings.js"></script>
+    <script src="viewer_dict.js"></script>
     <script src="viewer_utils.js"></script>
     <script src="viewer_paged.js"></script>
     <script>

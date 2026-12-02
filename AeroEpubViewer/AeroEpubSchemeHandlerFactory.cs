@@ -369,6 +369,22 @@ namespace AeroEpubViewer
                             case "External":
                                 System.Diagnostics.Process.Start("explorer.exe", Uri.UnescapeDataString(args[1]));
                                 return ResourceHandler.FromString("OK");
+                            case "Dict":
+                                {
+                                    string sub = args.Length > 1 ? args[1] : "";
+                                    if (sub == "query")
+                                    {
+                                        string q = "";
+                                        if (!string.IsNullOrEmpty(uri.Query))
+                                            q = HttpUtility.ParseQueryString(uri.Query).Get("q") ?? "";
+                                        return ResourceHandler.FromString(DictService.Query(q), Encoding.UTF8, false, "application/json");
+                                    }
+                                    if (sub == "status")
+                                        return ResourceHandler.FromString(DictService.GetStatusJson(), Encoding.UTF8, false, "application/json");
+                                    if (sub == "style")
+                                        return ResourceHandler.FromString(DictService.GetStyles(), Encoding.UTF8, false, "text/css");
+                                    return ResourceHandler.FromString("{}", Encoding.UTF8, false, "application/json");
+                                }
                             case "open":
                                 {
                                     var ui = EpubViewer.chromium;

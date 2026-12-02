@@ -87,6 +87,8 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Speech" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -138,6 +140,7 @@
     <Compile Include="AeroEpubSchemeHandlerFactory.cs" />
     <Compile Include="CssHack.cs" />
     <Compile Include="Dics.cs" />
+    <Compile Include="DictService.cs" />
     <Compile Include="DocRange.cs" />
     <Compile Include="EpubViewer.cs">
       <SubType>Form</SubType>
@@ -211,6 +214,8 @@
   <ItemGroup>
     <Content Include="icon.ico" />
     <EmbeddedResource Include="Res\viewer_strings.js" />
+    <EmbeddedResource Include="Res\viewer_dict.css" />
+    <EmbeddedResource Include="Res\viewer_dict.js" />
     <EmbeddedResource Include="Res\viewer_main.css" />
     <EmbeddedResource Include="Res\viewer_control.js" />
     <EmbeddedResource Include="Res\viewer_footnote.js" />

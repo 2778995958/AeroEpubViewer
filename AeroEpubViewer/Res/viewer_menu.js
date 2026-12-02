@@ -59,6 +59,15 @@ document.ContextMenu = function (e, left, top, frame) {
     contextMenu.style.top = top + "px";
     contextMenu.style.display = "block";
     let inner = "<div onclick=\"InspectElement()\">" + GetStringByName("InspectElement")+"</div>";
+    let selText = "";
+    try {
+        let doc = e && e.ownerDocument ? e.ownerDocument : window.document;
+        let win = doc.defaultView || window;
+        let sel = win.getSelection ? win.getSelection() : null;
+        if (sel && sel.type == "Range") selText = sel.toString();
+    } catch (err) { selText = ""; }
+    if (selText && selText.replace(/\s+/g, "") != "")
+        inner += "<div onclick=\"LookupSelection()\">" + GetStringByName("Lookup") + "</div>";
     let img = e;
     while (img && img.tagName) {
         let tag = img.tagName.toUpperCase();

@@ -34,6 +34,7 @@ namespace AeroEpubViewer
                 try { UserSettings.ReadSettings(); }
                 catch (Exception) { }
                 KfxCache.StartSweep();
+                DictService.StartWarmup();
 
                 if (args.Length > 0)
                     if (File.Exists(args[0]))

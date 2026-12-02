@@ -79,6 +79,7 @@ document.addEventListener("mousewheel", OnFrameWheel, { passive: false, capture:
 window.onmousewheel = OnFrameWheel;
 document.onmousewheel = OnFrameWheel;
 document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && PD.HideDict) PD.HideDict();
     if (pageSelfScroll && HandleSelfScrollKey(e)) return;
     PD.keydown(e);
 });
@@ -89,6 +90,24 @@ document.addEventListener('contextmenu', event => event.preventDefault());
 });
 
 var selectionFlag = false;
+function DictLookupSelection(sel, e) {
+    if (!PD.ShowDictionary) return;
+    if (PD.userSettings && PD.userSettings.dictSelection === false) return;
+    let text = "";
+    try { text = sel.toString(); } catch (err) { return; }
+    if (!text) return;
+    if (text.replace(/\s+/g, "").length == 0) return;
+    if (text.length > 60) return;
+    let f = window.frameElement;
+    let left = e.clientX;
+    let top = e.clientY;
+    if (f && f.getBoundingClientRect) {
+        let r = f.getBoundingClientRect();
+        left += (r.left || 0);
+        top += (r.top || 0);
+    }
+    PD.ShowDictionary(text, left, top, true);
+}
 document.body.onmouseup = function (e) {
     if (e.button == 0)//left click
     {
@@ -97,10 +116,12 @@ document.body.onmouseup = function (e) {
         let sel = window.getSelection();
         if (sel.type == 'Range') {
             selectionFlag = true;
+            DictLookupSelection(sel, e);
             return;
         }
         if (selectionFlag) {
             selectionFlag = false;
+            if (PD.HideDict) PD.HideDict();
             return;
         }
 
