@@ -414,6 +414,20 @@ namespace AeroEpubViewer
         /// <summary>查詢單字或句子；回傳給前端解析的 JSON。</summary>
         public static string Query(string text)
         {
+            try
+            {
+                return QueryCore(text);
+            }
+            catch (Exception e)
+            {
+                // 查詢失敗只回傳錯誤，不可讓例外跨到 CEF 原生邊界。
+                Log.log("[Dict] 查詢失敗：" + e);
+                return ErrorJson(text, e.Message);
+            }
+        }
+
+        static string QueryCore(string text)
+        {
             StartWarmup();
             if (!loaded) return StatusJson();
 
@@ -605,6 +619,16 @@ namespace AeroEpubViewer
             d["status"] = statusValue;
             d["text"] = text;
             d["entries"] = list;
+            return Serialize(d);
+        }
+
+        static string ErrorJson(string text, string detail)
+        {
+            Dictionary<string, object> d = new Dictionary<string, object>();
+            d["status"] = "error";
+            d["text"] = text ?? "";
+            d["detail"] = detail ?? "";
+            d["entries"] = new List<Dictionary<string, object>>();
             return Serialize(d);
         }
 

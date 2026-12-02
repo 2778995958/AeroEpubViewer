@@ -27,6 +27,45 @@ namespace AeroEpubViewer
         }
         public IResourceHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)
         {
+            try
+            {
+                return CreateCore(request);
+            }
+            catch (Exception e)
+            {
+                // 這裡的例外會跨越 CEF 原生邊界，往外丟會直接終止整個行程，
+                // 因此一律吞掉並回傳空資源，讓前端自行顯示錯誤。
+                Log.log("[Scheme] " + request.Url + " 處理失敗：" + e);
+                return TextResource("", "text/plain");
+            }
+        }
+
+        /// <summary>
+        /// 建立文字資源。CefSharp 86 不接受 0 byte 的內容，會擲回例外並終止行程，
+        /// 所以空字串一律補上內容，失敗時再退回最小可用資源。
+        /// </summary>
+        static IResourceHandler TextResource(string text, string mimeType, Encoding encoding = null, bool includePreamble = true)
+        {
+            if (text == null) text = "";
+            try
+            {
+                if (text.Length == 0)
+                {
+                    if (includePreamble)
+                        return ResourceHandler.FromString("", encoding, true, mimeType);
+                    text = " ";
+                }
+                return ResourceHandler.FromString(text, encoding, includePreamble, mimeType);
+            }
+            catch (Exception e)
+            {
+                Log.log("[Scheme] 建立資源失敗（" + mimeType + "）：" + e.Message);
+                return ResourceHandler.FromString(" ");
+            }
+        }
+
+        IResourceHandler CreateCore(IRequest request)
+        {
             var uri = new Uri(request.Url);
             Log.log(request.Url);
             var route = uri.AbsolutePath.Split('/')[1];
@@ -377,13 +416,13 @@ namespace AeroEpubViewer
                                         string q = "";
                                         if (!string.IsNullOrEmpty(uri.Query))
                                             q = HttpUtility.ParseQueryString(uri.Query).Get("q") ?? "";
-                                        return ResourceHandler.FromString(DictService.Query(q), Encoding.UTF8, false, "application/json");
+                                        return TextResource(DictService.Query(q), "application/json", Encoding.UTF8, false);
                                     }
                                     if (sub == "status")
-                                        return ResourceHandler.FromString(DictService.GetStatusJson(), Encoding.UTF8, false, "application/json");
+                                        return TextResource(DictService.GetStatusJson(), "application/json", Encoding.UTF8, false);
                                     if (sub == "style")
-                                        return ResourceHandler.FromString(DictService.GetStyles(), Encoding.UTF8, false, "text/css");
-                                    return ResourceHandler.FromString("{}", Encoding.UTF8, false, "application/json");
+                                        return TextResource(DictService.GetStyles(), "text/css", Encoding.UTF8, false);
+                                    return TextResource("{}", "application/json", Encoding.UTF8, false);
                                 }
                             case "Translate":
                                 {
@@ -393,9 +432,9 @@ namespace AeroEpubViewer
                                         string q = "";
                                         if (!string.IsNullOrEmpty(uri.Query))
                                             q = HttpUtility.ParseQueryString(uri.Query).Get("q") ?? "";
-                                        return ResourceHandler.FromString(TranslateService.Query(q), Encoding.UTF8, false, "application/json");
+                                        return TextResource(TranslateService.Query(q), "application/json", Encoding.UTF8, false);
                                     }
-                                    return ResourceHandler.FromString("{}", Encoding.UTF8, false, "application/json");
+                                    return TextResource("{}", "application/json", Encoding.UTF8, false);
                                 }
                             case "open":
                                 {

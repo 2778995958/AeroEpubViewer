@@ -90,11 +90,12 @@ function DictLoadStyle() {
     xhr.open("GET", "aeroepub://domain/app/Dict/style", true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState !== 4) return;
-        // 字典還在建立索引時會拿到空內容，下次查詢再試。
-        if (xhr.status !== 200 || !xhr.responseText) return;
+        // 字典還在建立索引時會拿到空白內容，下次查詢再試。
+        var css = xhr.responseText || "";
+        if (xhr.status !== 200 || !css.replace(/\s+/g, "")) return;
         dictStyleLoaded = true;
         var style = document.createElement("style");
-        style.innerHTML = xhr.responseText;
+        style.innerHTML = css;
         document.head.appendChild(style);
     };
     xhr.send();
@@ -175,6 +176,7 @@ function DictRequest(text, token, attempt) {
 
 function DictRender(data) {
     if (data.status === "ok" && data.entries && data.entries.length) {
+        if (!dictStyleLoaded) DictLoadStyle();
         var html = "";
         for (var i = 0; i < data.entries.length; i++) {
             var e = data.entries[i];
