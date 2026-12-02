@@ -116,9 +116,13 @@ document.ShowDictionary = function (text, x, y, fromSelection) {
     var token = ++dictToken;
     DictEnsurePanel();
     dictPanel.className = "dict-theme-" + (document.theme && document.theme.name ? document.theme.name : "default");
+    // 字典字級跟隨書本設定，與正文一致。
+    var fontSize = (document.userSettings && document.userSettings.bookFontSize) || 26;
+    dictPanel.style.fontSize = fontSize + "px";
+    dictPanel.style.width = Math.max(360, Math.min(720, Math.round(fontSize * 22))) + "px";
     dictAnchorX = x || 0;
     dictAnchorY = y || 0;
-    dictPanel.style.display = "block";
+    dictPanel.style.display = "flex";
     DictSetBody('<div class="dict-loading">' + DictEscape(DictString("DictLoading")) + '</div>');
     DictPlace(dictAnchorX, dictAnchorY);
     DictLoadStyle();
