@@ -33,6 +33,13 @@ namespace AeroEpubViewer
         public static string dictPath = "";
         public static bool dictSelection = true;
 
+        //translation (local llama.cpp OpenAI-compatible API)
+        public static string translateApiUrl = "http://127.0.0.1:8080";
+        public static string translateModel = "";
+        public static bool translateSelection = false;
+        public static string translateSystem = "";
+        public static string translateUserTemplate = "";
+
         //font
         public static int bookFontSize = 26;
         public static Dictionary<string, string[]> fontFamilySettings = new Dictionary<string, string[]>();
@@ -53,7 +60,8 @@ namespace AeroEpubViewer
                 $"\"warmColor\":\"{warmColor}\"," +
                 $"\"uiLanguage\":\"{uiLanguage}\"," +
                 $"\"paged\":{paged.ToString().ToLowerInvariant()}," +
-                $"\"dictSelection\":{dictSelection.ToString().ToLowerInvariant()}"
+                $"\"dictSelection\":{dictSelection.ToString().ToLowerInvariant()}," +
+                $"\"translateSelection\":{translateSelection.ToString().ToLowerInvariant()}"
                 + "}";
         }
         public static void ReadSettings()
@@ -66,6 +74,11 @@ namespace AeroEpubViewer
             bool hasKfx2EpubPath = false;
             bool hasDictPath = false;
             bool hasDictSelection = false;
+            bool hasTranslateApiUrl = false;
+            bool hasTranslateModel = false;
+            bool hasTranslateSelection = false;
+            bool hasTranslateSystem = false;
+            bool hasTranslateTemplate = false;
 
             if (hasFontSetting)
             {
@@ -135,6 +148,26 @@ namespace AeroEpubViewer
                                     if (!bool.TryParse(para[1], out dictSelection)) dictSelection = true;
                                     hasDictSelection = true;
                                     break;
+                                case "TranslateApiUrl":
+                                    translateApiUrl = para[1];
+                                    hasTranslateApiUrl = true;
+                                    break;
+                                case "TranslateModel":
+                                    translateModel = para[1];
+                                    hasTranslateModel = true;
+                                    break;
+                                case "TranslateSelection":
+                                    if (!bool.TryParse(para[1], out translateSelection)) translateSelection = false;
+                                    hasTranslateSelection = true;
+                                    break;
+                                case "TranslateSystem":
+                                    translateSystem = para[1];
+                                    hasTranslateSystem = true;
+                                    break;
+                                case "TranslateUserTemplate":
+                                    translateUserTemplate = para[1];
+                                    hasTranslateTemplate = true;
+                                    break;
                             }
                     }
             }
@@ -158,6 +191,10 @@ namespace AeroEpubViewer
                 AppendMissingKfxSettings(hasKfxCacheEnabled, hasKfxCacheMaxMB, hasKfxCacheDays, hasKfx2EpubPath);
             if (!hasDictPath || !hasDictSelection)
                 AppendMissingDictSettings(hasDictPath, hasDictSelection);
+            if (!hasTranslateApiUrl || !hasTranslateModel || !hasTranslateSelection)
+                AppendMissingTranslateSettings(hasTranslateApiUrl, hasTranslateModel, hasTranslateSelection);
+            if (!hasTranslateSystem || !hasTranslateTemplate)
+                AppendMissingTranslatePromptSettings(hasTranslateSystem, hasTranslateTemplate);
         }
         static void AppendMissingKfxSettings(bool hasEnabled, bool hasMaxMB, bool hasDays, bool hasPath)
         {
@@ -185,6 +222,31 @@ namespace AeroEpubViewer
             }
             catch (Exception) { }
         }
+        static void AppendMissingTranslateSettings(bool hasApiUrl, bool hasModel, bool hasSelection)
+        {
+            try
+            {
+                using (var writer = new StreamWriter(generalSetting, true))
+                {
+                    if (!hasApiUrl) writer.WriteLine($"TranslateApiUrl, {translateApiUrl}");
+                    if (!hasModel) writer.WriteLine($"TranslateModel, {translateModel}");
+                    if (!hasSelection) writer.WriteLine($"TranslateSelection, {translateSelection}");
+                }
+            }
+            catch (Exception) { }
+        }
+        static void AppendMissingTranslatePromptSettings(bool hasSystem, bool hasTemplate)
+        {
+            try
+            {
+                using (var writer = new StreamWriter(generalSetting, true))
+                {
+                    if (!hasSystem) writer.WriteLine($"TranslateSystem, {translateSystem}");
+                    if (!hasTemplate) writer.WriteLine($"TranslateUserTemplate, {translateUserTemplate}");
+                }
+            }
+            catch (Exception) { }
+        }
         public static void WriteSettings()
         {
             if (!Directory.Exists(settingsPath)) Directory.CreateDirectory(settingsPath);
@@ -202,6 +264,11 @@ namespace AeroEpubViewer
                 writer.WriteLine($"Kfx2EpubPath, {kfx2EpubPath}");
                 writer.WriteLine($"DictPath, {dictPath}");
                 writer.WriteLine($"DictSelection, {dictSelection}");
+                writer.WriteLine($"TranslateApiUrl, {translateApiUrl}");
+                writer.WriteLine($"TranslateModel, {translateModel}");
+                writer.WriteLine($"TranslateSelection, {translateSelection}");
+                writer.WriteLine($"TranslateSystem, {translateSystem}");
+                writer.WriteLine($"TranslateUserTemplate, {translateUserTemplate}");
             }
 
             // Write font settings

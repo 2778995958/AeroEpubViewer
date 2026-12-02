@@ -118,3 +118,14 @@
     padding: 10px 0;
     opacity: 0.8;
 }
+
+.dict-actions {
+    margin-top: 10px;
+    text-align: right;
+}
+
+.dict-actions button {
+    font-size: 0.8em;
+    padding: 4px 14px;
+    cursor: pointer;
+}

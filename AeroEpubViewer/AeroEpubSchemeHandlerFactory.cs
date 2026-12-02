@@ -385,6 +385,18 @@ namespace AeroEpubViewer
                                         return ResourceHandler.FromString(DictService.GetStyles(), Encoding.UTF8, false, "text/css");
                                     return ResourceHandler.FromString("{}", Encoding.UTF8, false, "application/json");
                                 }
+                            case "Translate":
+                                {
+                                    string sub = args.Length > 1 ? args[1] : "";
+                                    if (sub == "query")
+                                    {
+                                        string q = "";
+                                        if (!string.IsNullOrEmpty(uri.Query))
+                                            q = HttpUtility.ParseQueryString(uri.Query).Get("q") ?? "";
+                                        return ResourceHandler.FromString(TranslateService.Query(q), Encoding.UTF8, false, "application/json");
+                                    }
+                                    return ResourceHandler.FromString("{}", Encoding.UTF8, false, "application/json");
+                                }
                             case "open":
                                 {
                                     var ui = EpubViewer.chromium;

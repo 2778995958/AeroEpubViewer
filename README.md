@@ -15,6 +15,7 @@ An Epub Viewer on Windows. Using C#, CEFSharp.
 + Search
 + Kindle KFX (`.kfx` / `.kfx-zip` / `.kfxzip`); requires a separately provided `kfx2epub` placed in the `Kfx2Epub` folder (framework-dependent, needs .NET Desktop Runtime 8 or later). This tool is not bundled. Set `Kfx2EpubPath` in `UserSettings\general.txt` to use another location.
 + Yomitan dictionary lookup. Select text to look up, or right-click and choose **Look up**. Dictionaries are Yomitan/Yomichan term dictionaries (`*.zip` containing `index.json` and `term_bank_*.json`) placed in the `dict` folder next to the executable. Set `DictPath` in `UserSettings\general.txt` for another folder, and `DictSelection, false` to disable automatic lookup on selection.
++ Local sentence translation through a llama.cpp OpenAI-compatible API. Start `llama-server` yourself (for example Sakura 14B on `http://127.0.0.1:8080`), then select text and right-click **Translate**, or use the button at the bottom of the dictionary panel. Configure `TranslateApiUrl`, `TranslateModel`, `TranslateSystem`, `TranslateUserTemplate`, and `TranslateSelection` in `UserSettings\general.txt`.
 ## 功能
 + 支持```page-progress-direction```值```rtl``` (直排)
 + 支持EPUB2/EPUB3目录(点左上角打开目录)
@@ -29,6 +30,7 @@ An Epub Viewer on Windows. Using C#, CEFSharp.
 + 搜索
 + 支援 Kindle KFX（`.kfx` / `.kfx-zip` / `.kfxzip`）；需自行取得 `kfx2epub` 並放到 `Kfx2Epub` 資料夾（framework-dependent 版，需要 .NET Desktop Runtime 8 以上）。本程式不內附此工具。若放在其他位置，請在 `UserSettings\general.txt` 設定 `Kfx2EpubPath`。
 + 支援 Yomitan 字典查詢：選取文字即查，或在右鍵選單選「查字典」。字典為 Yomitan／Yomichan 詞條字典（`*.zip`，內含 `index.json` 與 `term_bank_*.json`），放在程式目錄下的 `dict` 資料夾。也可在 `UserSettings\general.txt` 以 `DictPath` 指定其他資料夾；`DictSelection, false` 可關閉選字自動查詢。
++ 本地單句翻譯：透過使用者自行啟動的 llama.cpp（OpenAI 相容 API）。選取文字後按右鍵「翻譯」，或使用字典面板底部的「翻譯」按鈕。在 `UserSettings\general.txt` 設定 `TranslateApiUrl`（預設 `http://127.0.0.1:8080`）、`TranslateModel`、`TranslateSystem`、`TranslateUserTemplate`、`TranslateSelection`。
 
 ## 细节
 ### 搜索
@@ -44,6 +46,12 @@ An Epub Viewer on Windows. Using C#, CEFSharp.
 - 也可在選取文字後按右鍵選「查字典」。
 - 字典面板內可用滑鼠滾輪捲動釋義；按 `Esc` 或右上角 `×` 關閉。
 - 面板會自動避開畫面邊緣，下方空間不足時改顯示在選取位置上方。
+### 翻譯
+本程式不啟動、不打包 llama.cpp，也不下載模型。請先自行啟動 `llama-server`（例如 Sakura 14B，`--host 127.0.0.1 --port 8080`）。
+- 右鍵選單「翻譯」，或字典面板底部的「翻譯」按鈕。
+- `TranslateSelection, true` 可改成選字即翻譯（此時不自動查字典）。
+- `TranslateSystem` 與 `TranslateUserTemplate` 可自訂提示詞；`{text}` 會替換成選取文字。
+- Sakura 模型輸出以簡體中文為主。
 ## 开发计划
 
 见[to-do.md](https://github.com/Aeroblast/AeroEpubViewer/blob/master/to-do.md)

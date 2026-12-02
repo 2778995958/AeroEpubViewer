@@ -79,7 +79,10 @@ document.addEventListener("mousewheel", OnFrameWheel, { passive: false, capture:
 window.onmousewheel = OnFrameWheel;
 document.onmousewheel = OnFrameWheel;
 document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && PD.HideDict) PD.HideDict();
+    if (e.key === "Escape") {
+        if (PD.HideDict) PD.HideDict();
+        if (PD.HideTranslate) PD.HideTranslate();
+    }
     if (pageSelfScroll && HandleSelfScrollKey(e)) return;
     PD.keydown(e);
 });
@@ -91,13 +94,16 @@ document.addEventListener('contextmenu', event => event.preventDefault());
 
 var selectionFlag = false;
 function DictLookupSelection(sel, e) {
-    if (!PD.ShowDictionary) return;
-    if (PD.userSettings && PD.userSettings.dictSelection === false) return;
     let text = "";
     try { text = sel.toString(); } catch (err) { return; }
     if (!text) return;
     if (text.replace(/\s+/g, "").length == 0) return;
     if (text.length > 60) return;
+
+    let translateOn = !!(PD.userSettings && PD.userSettings.translateSelection === true && PD.ShowTranslate);
+    let dictOn = !!(PD.ShowDictionary && !(PD.userSettings && PD.userSettings.dictSelection === false));
+    if (!translateOn && !dictOn) return;
+
     let f = window.frameElement;
     let left = e.clientX;
     let top = e.clientY;
@@ -106,7 +112,9 @@ function DictLookupSelection(sel, e) {
         left += (r.left || 0);
         top += (r.top || 0);
     }
-    PD.ShowDictionary(text, left, top, true);
+    // 開啟「選字即翻譯」時以翻譯為主，避免兩個面板同時出現。
+    if (translateOn) PD.ShowTranslate(text, left, top, true);
+    else PD.ShowDictionary(text, left, top, true);
 }
 document.body.onmouseup = function (e) {
     if (e.button == 0)//left click
@@ -122,6 +130,7 @@ document.body.onmouseup = function (e) {
         if (selectionFlag) {
             selectionFlag = false;
             if (PD.HideDict) PD.HideDict();
+            if (PD.HideTranslate) PD.HideTranslate();
             return;
         }
 

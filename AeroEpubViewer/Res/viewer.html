@@ -3,6 +3,7 @@
     <title>Viewer</title>
     <link href="viewer_main.css" rel="stylesheet" type="text/css" />
     <link href="viewer_dict.css" rel="stylesheet" type="text/css" />
+    <link href="viewer_translate.css" rel="stylesheet" type="text/css" />
     <style id="directionStyle"></style>
 </head>
 <body>
@@ -64,6 +65,13 @@
         </div>
         <div id="dictPanelBody"></div>
     </div>
+    <div id="translatePanel">
+        <div id="translatePanelBar">
+            <span id="translatePanelTitle"></span>
+            <span id="translatePanelClose" title="Close">×</span>
+        </div>
+        <div id="translatePanelBody"></div>
+    </div>
     <div id="imageZoom"><img id="imageZoomImg" alt="" /><img id="imageZoomImgR" alt="" /></div>
 
     <script src="viewer_settings.js"></script>
@@ -78,6 +86,7 @@
     <script src="viewer_sp_frame.js"></script>
     <script src="viewer_strings.js"></script>
     <script src="viewer_dict.js"></script>
+    <script src="viewer_translate.js"></script>
     <script src="viewer_utils.js"></script>
     <script src="viewer_paged.js"></script>
     <script>

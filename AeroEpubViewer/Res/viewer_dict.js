@@ -103,6 +103,7 @@ function DictLoadStyle() {
 document.ShowDictionary = function (text, x, y, fromSelection) {
     if (fromSelection && document.userSettings && document.userSettings.dictSelection === false)
         return;
+    if (document.HideTranslate) document.HideTranslate();
 
     text = String(text || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
     if (!text) return;
@@ -187,6 +188,9 @@ function DictRender(data) {
             html += '<div class="dict-def">' + (e.html || "") + '</div>';
             html += '</div>';
         }
+        if (document.ShowTranslate && dictLastText)
+            html += '<div class="dict-actions"><button onclick="DictTranslateCurrent()">' +
+                DictEscape(DictString("Translate")) + '</button></div>';
         DictSetBody(html);
         return;
     }
@@ -210,6 +214,19 @@ function DictRender(data) {
 
     DictSetBody('<div class="dict-state">' + DictEscape(DictString("DictNoResult")) +
         (data.text ? '：' + DictEscape(data.text) : '') + '</div>');
+}
+
+// 從字典面板直接翻譯目前選取的句子。
+function DictTranslateCurrent() {
+    var text = dictLastText;
+    if (!text || !document.ShowTranslate) return;
+    var x = 100, y = 100;
+    if (dictPanel) {
+        var r = dictPanel.getBoundingClientRect();
+        x = r.right;
+        y = r.top;
+    }
+    document.ShowTranslate(text, x, y, false);
 }
 
 // 右鍵選單的「查字典」：從 frame 內的選取取得文字與位置。

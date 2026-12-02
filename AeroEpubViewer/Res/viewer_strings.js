@@ -37,7 +37,14 @@ var stringTable = [
     ["字典目錄不存在", "字典目錄不存在", "字典目录不存在", "Dictionary folder not found"],
     ["字典目錄中沒有 zip 檔", "字典目錄中沒有 zip 檔", "字典目录中没有 zip 档", "No dictionary zip found"],
     ["字典發生錯誤", "字典發生錯誤", "字典发生错误", "Dictionary error"],
-    ["字典尚未載入", "字典尚未載入", "字典尚未载入", "Dictionary not ready"]
+    ["字典尚未載入", "字典尚未載入", "字典尚未载入", "Dictionary not ready"],
+    ["翻譯", "翻譯", "翻译", "Translate"],
+    ["翻譯中…", "翻譯中…", "翻译中…", "Translating…"],
+    ["翻譯失敗", "翻譯失敗", "翻译失败", "Translation failed"],
+    ["無法連線到本機翻譯服務", "無法連線到本機翻譯服務", "无法连接到本机翻译服务", "Cannot reach local translator"],
+    ["沒有可翻譯的文字", "沒有可翻譯的文字", "没有可翻译的文字", "Nothing to translate"],
+    ["原文", "原文", "原文", "Original"],
+    ["譯文", "譯文", "译文", "Translation"]
 ];
 
 var stringLoadList = [
@@ -77,7 +84,14 @@ var stringNameList = {
     DictNoDir: 30,
     DictEmpty: 31,
     DictError: 32,
-    DictNotReady: 33
+    DictNotReady: 33,
+    Translate: 34,
+    Translating: 35,
+    TranslateFailed: 36,
+    TranslateOffline: 37,
+    TranslateEmpty: 38,
+    TranslateOriginal: 39,
+    TranslateResult: 40
 };
 
 function LangIndex(code) {

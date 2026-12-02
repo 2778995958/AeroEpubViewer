@@ -68,6 +68,8 @@ document.ContextMenu = function (e, left, top, frame) {
     } catch (err) { selText = ""; }
     if (selText && selText.replace(/\s+/g, "") != "")
         inner += "<div onclick=\"LookupSelection()\">" + GetStringByName("Lookup") + "</div>";
+    if (selText && selText.replace(/\s+/g, "") != "")
+        inner += "<div onclick=\"TranslateSelection()\">" + GetStringByName("Translate") + "</div>";
     let img = e;
     while (img && img.tagName) {
         let tag = img.tagName.toUpperCase();
