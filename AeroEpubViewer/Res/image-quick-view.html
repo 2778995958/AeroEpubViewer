@@ -21,13 +21,20 @@
             position: absolute;
             display: none;
             width: 200px;
-            border: solid;
+            border: solid 1px #808080;
             z-index: 40;
             background: inherit;
+            padding: 4px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
 
             #context_menu > div {
                 cursor: pointer;
+                padding: 6px 12px;
+            }
+
+            #context_menu > div:hover {
+                background: rgba(128, 128, 128, 0.25);
             }
 
         .item {

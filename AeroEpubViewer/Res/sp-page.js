@@ -27,6 +27,7 @@ document.body.onmouseup = function (e) {
 var contextMenu = document.getElementById("context_menu");
 var contextMenuOn = false;
 var ContextMenu = function (e, left, top, frame) {
+    if (!contextMenu) return;
     contextMenuOn = true;
     left = frame.offsetLeft + left;
     top = frame.offsetTop + top;
