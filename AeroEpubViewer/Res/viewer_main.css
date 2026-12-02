@@ -1,5 +1,19 @@
 ﻿body {
     overflow: hidden;
+    font-family: "Microsoft JhengHei", "Microsoft YaHei", "Meiryo", "Yu Gothic", "Segoe UI", sans-serif;
+}
+
+/* 依內容語言選擇合適的 CJK 字形，避免簡繁日混用時出現錯字或方塊。 */
+[lang="ja"] {
+    font-family: "Meiryo", "Yu Gothic", "Microsoft JhengHei", sans-serif;
+}
+
+[lang="zh-Hans"], [lang="zh-CN"], [lang="zh"] {
+    font-family: "Microsoft YaHei", "Microsoft JhengHei", "Meiryo", sans-serif;
+}
+
+[lang="zh-Hant"], [lang="zh-TW"] {
+    font-family: "Microsoft JhengHei", "Microsoft YaHei", "Meiryo", sans-serif;
 }
 
 iframe {

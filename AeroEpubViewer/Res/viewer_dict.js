@@ -181,9 +181,9 @@ function DictRender(data) {
             html += '<div class="dict-entry">';
             html += '<div class="dict-entry-head">';
             if (e.dict) html += '<span class="dict-entry-dict">' + DictEscape(e.dict) + '</span>';
-            html += '<span class="dict-entry-term">' + DictEscape(e.term || "") + '</span>';
+            html += '<span class="dict-entry-term" lang="ja">' + DictEscape(e.term || "") + '</span>';
             if (e.reading && e.reading !== e.term)
-                html += '<span class="dict-entry-reading">' + DictEscape(e.reading) + '</span>';
+                html += '<span class="dict-entry-reading" lang="ja">' + DictEscape(e.reading) + '</span>';
             html += '</div>';
             html += '<div class="dict-def">' + (e.html || "") + '</div>';
             html += '</div>';

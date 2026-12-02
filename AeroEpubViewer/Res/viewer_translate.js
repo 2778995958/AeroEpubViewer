@@ -105,7 +105,7 @@ document.ShowTranslate = function (text, x, y, fromSelection) {
     translatePanel.style.display = "flex";
 
     TranslateSetBody(
-        '<div class="translate-source">' + TranslateEscape(text) + '</div>' +
+        '<div class="translate-source" lang="ja">' + TranslateEscape(text) + '</div>' +
         '<div class="translate-state">' + TranslateEscape(TranslateString("Translating")) + '</div>');
     TranslateRequest(text, token);
 };
@@ -137,8 +137,8 @@ function TranslateRequest(text, token) {
 
         if (data.status === "ok") {
             TranslateSetBody(
-                '<div class="translate-source">' + TranslateEscape(data.text || text) + '</div>' +
-                '<div class="translate-result">' + TranslateEscape(data.translation || "") + '</div>');
+                '<div class="translate-source" lang="ja">' + TranslateEscape(data.text || text) + '</div>' +
+                '<div class="translate-result" lang="zh-Hans">' + TranslateEscape(data.translation || "") + '</div>');
             return;
         }
         if (data.status === "offline") {
@@ -155,7 +155,7 @@ function TranslateRequest(text, token) {
 }
 
 function TranslateRenderError(source, title, detail) {
-    var html = '<div class="translate-source">' + TranslateEscape(source) + '</div>';
+    var html = '<div class="translate-source" lang="ja">' + TranslateEscape(source) + '</div>';
     html += '<div class="translate-error">' + TranslateEscape(title) + '</div>';
     if (detail) html += '<div class="translate-hint">' + TranslateEscape(detail) + '</div>';
     TranslateSetBody(html);
